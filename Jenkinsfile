@@ -98,8 +98,8 @@ pipeline {
               ecr get-login-password --region "$AWS_REGION" \
               | docker login --username AWS --password-stdin "$ECR_REGISTRY"
 
-            docker build --platform linux/amd64 -t "$BACKEND_IMAGE" ./backend
-            docker build --platform linux/amd64 -t "$FRONTEND_IMAGE" ./frontend
+            docker buildx build --platform linux/amd64 --load -t "$BACKEND_IMAGE" ./backend
+            docker buildx build --platform linux/amd64 --load -t "$FRONTEND_IMAGE" ./frontend
             docker push "$BACKEND_IMAGE"
             docker push "$FRONTEND_IMAGE"
 
