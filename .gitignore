@@ -1,3 +1,14 @@
-*/node_modules/
+node_modules/
 .DS_Store
 .env
+
+# Terraform working data and local state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Jenkins temporary deployment credentials and values
+.taskflow-*

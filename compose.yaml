@@ -1,5 +1,6 @@
 services:
   backend:
+    image: ${BACKEND_IMAGE:-taskflow-backend:local}
     build: ./backend
     environment:
       NODE_ENV: production
@@ -19,6 +20,7 @@ services:
       start_period: 10s
 
   frontend:
+    image: ${FRONTEND_IMAGE:-taskflow-frontend:local}
     build: ./frontend
     depends_on:
       backend:
