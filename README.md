@@ -122,3 +122,15 @@ Frontend runs at: **http://localhost:5173**
 - Data is persisted in `backend/data/todos.json`. The file is auto-created with sample todos.
 - The app uses `uuid` for unique IDs — no database setup required.
 - Delete a todo from either the list page (card actions) or the details page.
+
+---
+
+## Run with Docker Compose
+
+With Docker running, start the frontend and backend from the repository root:
+
+```bash
+docker compose up --build -d
+```
+
+Open `http://localhost:8081`. Compose stores todo data in the `taskflow-data` named volume, so recreating the containers keeps the data. Stop the app with `docker compose down`; remove the stored todos only when intended with `docker compose down -v`.
