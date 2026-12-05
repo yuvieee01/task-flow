@@ -16,7 +16,7 @@ pipeline {
     JENKINS_WORKSPACE_VOLUME = 'taskflow-jenkins-workspace'
     TERRAFORM_IMAGE = 'hashicorp/terraform:1.9.8'
     NODE_IMAGE = 'node:22-alpine'
-    AWS_CLI_IMAGE = 'amazon/aws-cli:2'
+    AWS_CLI_IMAGE = 'public.ecr.aws/aws-cli/aws-cli:2.27.41'
   }
 
   stages {
@@ -81,10 +81,12 @@ pipeline {
               -v "$JENKINS_WORKSPACE_VOLUME:/workspace" \
               -w "/workspace/$WORKSPACE_DIR/infra" "$TERRAFORM_IMAGE" apply -input=false -auto-approve
 
-            export AWS_ACCOUNT_ID="$(docker run --rm \
+            AWS_ACCOUNT_ID="$(docker run --rm \
               -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN \
               -e AWS_REGION -e AWS_DEFAULT_REGION "$AWS_CLI_IMAGE" \
               sts get-caller-identity --query Account --output text)"
+            [ -n "$AWS_ACCOUNT_ID" ] || { echo 'Unable to determine AWS account ID.'; exit 1; }
+            export AWS_ACCOUNT_ID
             export IMAGE_TAG="$(git rev-parse --short=7 HEAD)-$BUILD_NUMBER"
             export ECR_REGISTRY="$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com"
             export BACKEND_IMAGE="$ECR_REGISTRY/taskflow-backend:$IMAGE_TAG"
