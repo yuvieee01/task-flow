@@ -141,7 +141,7 @@ resource "aws_instance" "app" {
   user_data = <<-USERDATA
     #!/bin/bash
     set -eux
-    dnf install -y docker curl
+    dnf install -y docker
     systemctl enable --now docker
     usermod -aG docker ec2-user
     install -d -m 0755 /usr/local/lib/docker/cli-plugins
