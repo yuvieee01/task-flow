@@ -151,6 +151,10 @@ resource "aws_instance" "app" {
     install -d -o ec2-user -g ec2-user /home/ec2-user/taskflow
   USERDATA
 
+  lifecycle {
+    ignore_changes = [user_data]
+  }
+
   root_block_device {
     encrypted             = true
     volume_size           = 12
